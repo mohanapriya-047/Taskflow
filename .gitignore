@@ -1,0 +1,25 @@
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.env
+.idea/
+*.iml
+
+# Environment and secrets
+.env.*
+!.env.example
+**/application-local.properties
+
+# Java generated files
+**/target/
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
