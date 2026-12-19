@@ -1,67 +1,133 @@
-# TaskFlow – Project Management and Employee Progress Tracking
+# TaskFlow – Full-Stack Project Management System
 
-React + Vite frontend, Spring Boot 3.5 (Java 21) backend, MySQL 8.
+TaskFlow is a full-stack project management application designed to help teams organize projects, manage employees, assign tasks, and track work progress through a centralized dashboard.
 
-```
+## 🚀 Features
+
+### User Authentication
+- User registration and login
+- JWT-based authentication
+- Forgot password and password reset
+- Role-based access control
+- OTP verification
+
+### Project Management
+- Create and manage projects
+- Assign project managers and employees
+- Track project status and progress
+- Organize project information
+
+### Task Management
+- Assign tasks to employees
+- Set task priorities and statuses
+- Monitor task progress
+- Manage employee responsibilities
+
+### Dashboard
+- View project summaries
+- Monitor employee progress
+- Track project activities
+
+## 🛠️ Technologies Used
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js, JavaScript, CSS |
+| Backend | Java, Spring Boot |
+| Database | MySQL |
+| Authentication | Spring Security, JWT |
+| Build Tool | Maven |
+| Development Tools | IntelliJ IDEA, VS Code, DBeaver |
+| Version Control | Git and GitHub |
+
+## 📁 Project Structure
+
+```text
 TaskFlow/
-  backend/    Spring Boot API (open this folder in IntelliJ IDEA)
-  frontend/   React app (open this folder in VS Code or Cursor)
-  database/   schema.sql and the manager invitation script
-  docs/       API.md and TEST_CASES.md
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
+│   └── styles/
+│
+├── database/
+├── docs/
+├── .gitignore
+└── README.md
 ```
 
-## 1. Database
-Install MySQL 8, then:
+## ⚙️ Installation and Setup
 
-```sql
--- as root, in MySQL Workbench or the mysql command line
-CREATE USER 'taskflow'@'localhost' IDENTIFIED BY 'choose-a-password';
-```
+### 1. Clone the Repository
+
 ```bash
-mysql -u root -p < database/schema.sql
-mysql -u root -p -e "GRANT SELECT, INSERT, UPDATE, DELETE ON taskflow.* TO 'taskflow'@'localhost';"
+git clone https://github.com/mohanapriya-047/Taskflow.git
+cd Taskflow
 ```
 
-`schema.sql` creates the `taskflow` database and the tables `users`, `projects`, `otp_verification` and `manager_invitations`. Hibernate is set to `ddl-auto=none`, so it never alters your schema.
+### 2. Configure the Database
 
-## 2. Backend (IntelliJ IDEA)
-1. Open the `backend` folder as a Maven project. Set the Project SDK to Java 21.
-2. Set environment variables in **Run > Edit Configurations > TaskFlowApplication > Environment variables**:
+- Install and start MySQL.
+- Create the TaskFlow database.
+- Execute the SQL scripts available in the `database` folder.
+- Configure your database credentials in the backend environment.
 
-| Variable | Required | Example / note |
-|---|---|---|
-| `DB_PASSWORD` | yes | the password you chose above |
-| `JWT_SECRET` | yes | at least 32 random characters. Generate: `openssl rand -base64 48` |
-| `DB_USERNAME` | no | default `taskflow` |
-| `DB_URL` | no | default `jdbc:mysql://localhost:3306/taskflow?...` |
-| `MAIL_HOST`, `MAIL_PORT` | for email | default `smtp.gmail.com`, `587` |
-| `MAIL_USERNAME`, `MAIL_PASSWORD` | for email | for Gmail use an **App Password**, not your normal password |
-| `MAIL_FROM` | no | usually the same as `MAIL_USERNAME` |
-| `FRONTEND_ORIGIN` | no | default `http://localhost:5173` |
-| `APP_TIMEZONE` | no | default `Asia/Kolkata`; decides when a project becomes overdue |
+### 3. Run the Backend
 
-3. Run `TaskFlowApplication`. The API listens on http://localhost:8080.
-4. Or from a terminal: `cd backend && mvn spring-boot:run`. Run the tests with `mvn test`.
+```bash
+cd backend
+```
 
-Without working SMTP settings, employee features work, but manager login and password reset fail with "could not send the verification email".
+Configure the required environment variables, including database credentials and JWT secret.
 
-## 3. Create the first manager
-Manager accounts need an invitation, so nobody can become a manager by choosing the role. Edit and run `database/create_manager_invitation.sql`: set the manager's email and a long random code, then give the code to that person. It works once, only for that email, for 7 days. The manager then picks **Manager** on the Register page and enters the code.
+Run the Spring Boot application using IntelliJ IDEA or Maven:
 
-## 4. Frontend
+```bash
+mvn spring-boot:run
+```
+
+### 4. Run the Frontend
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
-npm run dev        # http://localhost:5173
+npm run dev
 ```
-To point at a different API, copy `.env.example` to `.env` and edit `VITE_API_URL`.
 
-## 5. Test the full flow
-Follow `docs/TEST_CASES.md`. Quick path: register an employee, register a manager with an invitation, sign in as the manager (the code arrives by email), add a project for the employee, then sign in as the employee and change its status.
+Open the local frontend URL displayed in the terminal.
 
-## Security notes
-- Passwords and OTPs are stored only as BCrypt hashes. Invitation codes, login challenge tokens and reset tokens are stored as SHA-256 hashes.
-- A manager JWT is issued only after the emailed code is verified. A password reset signs out older sessions.
-- Every project query includes the signed-in user's id, so other people's projects return 404.
-- The JWT is kept in `sessionStorage`, so it is gone when the tab closes. For a production deployment use HTTPS and consider httpOnly cookies.
-- Never commit real secrets. Put them in environment variables.
+## 🔐 Security
+
+- JWT-based authentication
+- Password encryption
+- Role-based authorization
+- Protected API endpoints
+
+## 👩‍💻 Developer
+
+**Mohana Priya**
+
+GitHub: https://github.com/mohanapriya-047
+
+## 📌 Project
+
+**TaskFlow – Full-Stack Project Management System**
+
+Built using React.js, Java Spring Boot and MySQL.
+
+---
+
+*TaskFlow – Plan, Manage and Achieve Together.*
